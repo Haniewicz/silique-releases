@@ -39,7 +39,18 @@ jobs:
           repository: Haniewicz/silique
           ref: ${{ inputs.source_ref }}
           persist-credentials: false
+          fetch-depth: 0
           path: source
+      - name: Require a commit reachable from main or dev
+        working-directory: source
+        env:
+          SOURCE_REF: ${{ inputs.source_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main +refs/heads/dev:refs/remotes/origin/dev
+          git merge-base --is-ancestor "$SOURCE_REF" origin/main \
+            || git merge-base --is-ancestor "$SOURCE_REF" origin/dev \
+            || { echo "Only a commit reachable from main or dev may be built." >&2; exit 1; }
       - name: Install pinned Flutter toolchain
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
