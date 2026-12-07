@@ -1,0 +1,133 @@
+name: Android Play bundle (AAB)
+# Builds the signed Android App Bundle for a Google Play upload. This workflow
+# never publishes a release, never touches the update feeds and never prints
+# secrets: it only produces an artifact plus non-secret identity evidence in the
+# run summary. The upload key is restored from the same GitHub Secrets the
+# installer candidate workflow uses.
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Full approved commit SHA in the public application repository
+        required: true
+        type: string
+      build_number:
+        description: 'Optional versionCode override for an additional Play upload (e.g. 78)'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: android-play-bundle
+  cancel-in-progress: false
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Validate requested source revision
+        env:
+          SOURCE_REF: ${{ inputs.source_ref }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_REF" =~ ^[0-9a-f]{40}$ ]] || { echo "A full 40-hex commit SHA is required." >&2; exit 1; }
+          [[ -z "${BUILD_NUMBER:-}" || "$BUILD_NUMBER" =~ ^[1-9][0-9]*$ ]] || { echo "build_number must be a positive integer." >&2; exit 1; }
+      - name: Read application source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: Haniewicz/silique
+          ref: ${{ inputs.source_ref }}
+          persist-credentials: false
+          fetch-depth: 0
+          path: source
+      - name: Require a commit reachable from main or dev
+        working-directory: source
+        env:
+          SOURCE_REF: ${{ inputs.source_ref }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main +refs/heads/dev:refs/remotes/origin/dev
+          git merge-base --is-ancestor "$SOURCE_REF" origin/main \
+            || git merge-base --is-ancestor "$SOURCE_REF" origin/dev \
+            || { echo "Only a commit reachable from main or dev may be built." >&2; exit 1; }
+      - name: Install pinned Flutter toolchain
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Restore the Android upload key
+        working-directory: source
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/silique-release.jks
+          printf 'storeFile=silique-release.jks\nkeyAlias=nova-notes\nstorePassword=%s\nkeyPassword=%s\n' \
+            "$ANDROID_STORE_PASSWORD" "$ANDROID_KEY_PASSWORD" > android/key.properties
+      - name: Build the signed app bundle
+        working-directory: source
+        env:
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${BUILD_NUMBER:-}" ]]; then
+            flutter build appbundle --release --build-number "$BUILD_NUMBER"
+          else
+            flutter build appbundle --release
+          fi
+      - name: Verify bundle identity and signature
+        working-directory: source
+        env:
+          SOURCE_REF: ${{ inputs.source_ref }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+        run: |
+          set -euo pipefail
+          bundle=build/app/outputs/bundle/release/app-release.aab
+          test -f "$bundle"
+          sha256="$(sha256sum "$bundle" | cut -d' ' -f1)"
+          cert="$(keytool -printcert -jarfile "$bundle" | sed -n 's/.*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')"
+          expected=2021902e8c43d5c10059c9f0458ed8c1ac94fce86a488f7b46d0b0eb3467996e
+          test "$cert" = "$expected" || { echo "Unexpected Android signing certificate: $cert" >&2; exit 1; }
+          curl -fsSL --proto '=https' --tlsv1.2 -o "$RUNNER_TEMP/bundletool.jar" \
+            https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          echo "675786493983787ffa11550bdb7c0715679a44e1643f3ff980a529e9c822595c  $RUNNER_TEMP/bundletool.jar" | sha256sum -c -
+          java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle "$bundle" --module base > "$RUNNER_TEMP/manifest.xml"
+          grep -Fq 'package="pl.silique.app"' "$RUNNER_TEMP/manifest.xml" || { echo "Wrong package name in bundle." >&2; exit 1; }
+          version_code="$(sed -n 's/.*versionCode="\([0-9]*\)".*/\1/p' "$RUNNER_TEMP/manifest.xml" | head -1)"
+          version_name="$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' "$RUNNER_TEMP/manifest.xml" | head -1)"
+          test -n "$version_code" && test -n "$version_name"
+          test "$version_code" -le 2100000000 || { echo "versionCode above the Play limit." >&2; exit 1; }
+          test "$version_code" -ge 77 || { echo "versionCode below the first Play upload (77)." >&2; exit 1; }
+          if [[ -n "${BUILD_NUMBER:-}" ]]; then
+            test "$version_code" = "$BUILD_NUMBER" || { echo "Bundle versionCode $version_code differs from the requested build_number $BUILD_NUMBER." >&2; exit 1; }
+          fi
+          {
+            echo "## Android Play bundle"
+            echo "- source: $SOURCE_REF"
+            echo "- package: pl.silique.app"
+            echo "- versionCode: $version_code"
+            echo "- versionName: $version_name"
+            echo "- signing certificate SHA-256: $cert"
+            echo "- bundle SHA-256: $sha256"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove temporary signing material
+        if: always()
+        working-directory: source
+        run: rm -f android/key.properties android/app/silique-release.jks
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: silique-play-aab
+          path: source/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
