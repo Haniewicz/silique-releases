@@ -1,0 +1,35 @@
+name: Owner upload-key recovery (encrypted)
+# One-off recovery path for the owner: exports the upload keystore from the
+# repository secret, encrypted to the owner's diagnostics certificate, and
+# never prints key material. Artifact contains ciphertext only.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Encrypt the upload keystore for the owner
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          DIAGNOSTIC_CERT: ${{ vars.SILIQUE_DIAGNOSTIC_CERT }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$ANDROID_KEYSTORE_BASE64"
+          test -n "$DIAGNOSTIC_CERT"
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/silique-release.jks"
+          printf '%s' "$DIAGNOSTIC_CERT" | base64 --decode > "$RUNNER_TEMP/diag-cert.pem"
+          openssl cms -encrypt -aes-256-cbc -binary \
+            -in "$RUNNER_TEMP/silique-release.jks" -outform DER \
+            -out "$RUNNER_TEMP/silique-release.jks.cms" "$RUNNER_TEMP/diag-cert.pem"
+          sha256sum "$RUNNER_TEMP/silique-release.jks.cms" | tee "$RUNNER_TEMP/artifact.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: encrypted-upload-key
+          path: |
+            ${{ runner.temp }}/silique-release.jks.cms
+            ${{ runner.temp }}/artifact.sha256
+          retention-days: 1
