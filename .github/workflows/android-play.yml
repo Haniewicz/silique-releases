@@ -96,7 +96,7 @@ jobs:
           test -f "$bundle"
           sha256="$(sha256sum "$bundle" | cut -d' ' -f1)"
           cert="$(keytool -printcert -jarfile "$bundle" | sed -n 's/.*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')"
-          expected=2021902e8c43d5c10059c9f0458ed8c1ac94fce86a488f7b46d0b0eb3467996e
+          expected=d6d285cbe51d9b9fe919e0b7f4e56113b4c74e9c23baf701f6b89de76d18ea9b
           test "$cert" = "$expected" || { echo "Unexpected Android signing certificate: $cert" >&2; exit 1; }
           curl -fsSL --proto '=https' --tlsv1.2 -o "$RUNNER_TEMP/bundletool.jar" \
             https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
