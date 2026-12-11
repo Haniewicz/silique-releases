@@ -2,8 +2,9 @@ name: Android Play bundle (AAB)
 # Builds the signed Android App Bundle for a Google Play upload. This workflow
 # never publishes a release, never touches the update feeds and never prints
 # secrets: it only produces an artifact plus non-secret identity evidence in the
-# run summary. The upload key is restored from the same GitHub Secrets the
-# installer candidate workflow uses.
+# run summary. Google Play requires the upload key to differ from the app signing
+# key, so this workflow signs with a dedicated upload key; APK builds keep using
+# the app signing key, and Play re-signs the delivered APKs with it.
 on:
   workflow_dispatch:
     inputs:
@@ -64,16 +65,16 @@ jobs:
       - name: Restore the Android upload key
         working-directory: source
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64: ${{ secrets.ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          ANDROID_PLAY_UPLOAD_STORE_PASSWORD: ${{ secrets.ANDROID_PLAY_UPLOAD_STORE_PASSWORD }}
+          ANDROID_PLAY_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_PLAY_UPLOAD_KEY_PASSWORD }}
         run: |
           set -euo pipefail
           umask 077
-          test -n "$ANDROID_KEYSTORE_BASE64"
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/silique-release.jks
-          printf 'storeFile=silique-release.jks\nkeyAlias=silique\nstorePassword=%s\nkeyPassword=%s\n' \
-            "$ANDROID_STORE_PASSWORD" "$ANDROID_KEY_PASSWORD" > android/key.properties
+          test -n "$ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64"
+          echo "$ANDROID_PLAY_UPLOAD_KEYSTORE_BASE64" | base64 --decode > android/app/silique-play-upload.jks
+          printf 'storeFile=silique-play-upload.jks\nkeyAlias=upload\nstorePassword=%s\nkeyPassword=%s\n' \
+            "$ANDROID_PLAY_UPLOAD_STORE_PASSWORD" "$ANDROID_PLAY_UPLOAD_KEY_PASSWORD" > android/key.properties
       - name: Build the signed app bundle
         working-directory: source
         env:
@@ -96,7 +97,7 @@ jobs:
           test -f "$bundle"
           sha256="$(sha256sum "$bundle" | cut -d' ' -f1)"
           cert="$(keytool -printcert -jarfile "$bundle" | sed -n 's/.*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')"
-          expected=d6d285cbe51d9b9fe919e0b7f4e56113b4c74e9c23baf701f6b89de76d18ea9b
+          expected=fa1b2470469044607002d49f4ac0fcdfcbbb09d982ae4b732cb3964c7d85505e
           test "$cert" = "$expected" || { echo "Unexpected Android signing certificate: $cert" >&2; exit 1; }
           curl -fsSL --proto '=https' --tlsv1.2 -o "$RUNNER_TEMP/bundletool.jar" \
             https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
