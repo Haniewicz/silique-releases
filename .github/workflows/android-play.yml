@@ -72,7 +72,7 @@ jobs:
           umask 077
           test -n "$ANDROID_KEYSTORE_BASE64"
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/silique-release.jks
-          printf 'storeFile=silique-release.jks\nkeyAlias=nova-notes\nstorePassword=%s\nkeyPassword=%s\n' \
+          printf 'storeFile=silique-release.jks\nkeyAlias=silique\nstorePassword=%s\nkeyPassword=%s\n' \
             "$ANDROID_STORE_PASSWORD" "$ANDROID_KEY_PASSWORD" > android/key.properties
       - name: Build the signed app bundle
         working-directory: source
