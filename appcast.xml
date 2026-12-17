@@ -1,65 +1,64 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
---><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Silique</title><link>https://github.com/Haniewicz/silique-releases/releases</link><item><title>Silique 0.2.69</title><pubDate>Mon, 07 Dec 2026 22:17:46 +0000</pubDate><description># Silique 0.2.69 (build 78)
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Silique</title><link>https://github.com/Haniewicz/silique-releases/releases</link><item><title>Silique 0.2.71</title><pubDate>Thu, 17 Dec 2026 15:53:48 +0000</pubDate><description># Silique 0.2.71 (build 80)
 
-English first, then Polish. Owner decision of 2026-12-07: local encryption of
-all notes before the Google Play launch.
+English first, then Polish.
 
 ## English
 
-Security and preparation for the Google Play release.
+Smooth opening of the note action menu (owner report 2026-12-17).
 
-- **All notes are encrypted on the device.** Every note document (title, body,
-  tags, folder, flags) is sealed with the notebook key using AEAD encryption,
-  including notebooks that unlock automatically at startup. The notebook key is
-  protected by a device key (platform keystore, or the private app file when the
-  local credential mode is selected) or derived from a notebook password
-  (Argon2id). Hidden notes keep their separate password layer; images are
-  sealed with the notebook key. Sync remains end-to-end encrypted.
-- **Plaintext Markdown mirror removed.** Older versions kept an unencrypted
-  `.md` copy of notes of unprotected notebooks inside the app directory. The
-  app no longer writes such copies and removes the legacy files at startup,
-  preserving unrelated files. Explicit export/share still produces plaintext
-  Markdown on the user's request.
-- **Migration without data loss.** Plaintext documents written by older clients
-  are detected, sealed and written back on the first unlock; the vault lock race
-  during asynchronous sealing now reports a clear "vault locked" error.
-  `versionCode` is 78 so the Play build is newer than the public 0.2.68+77 APK.
-- No protocol, server, revision-format or sync change.
-
-Evidence: `flutter analyze` clean; full suite 1397+ pass / 46 skip / 0 fail;
-new `test/local_encryption_test.dart` (sealed document, legacy plaintext
-migration, legacy mirror cleanup); AAB built by the `android-play.yml` workflow
-with certificate `2021902e…3467996e` and package `pl.silique.app`.
+- **The note action menu no longer unfolds row by row.** The menu shown by a
+  long press on the note list (right-click on desktop) for a note or a folder
+  now appears as a whole card in its final size and position, with one eased
+  fade and a subtle scale (about 0.94 → 1.0, 200 ms, ease-out); closing is a
+  shorter fade-out. The card stays inside the screen and does not move or
+  resize while opening, and all of its rows are present from the first frame.
+- **Unchanged:** the menu's look (colours, shape, icons, row heights), the list
+  of actions, the highlighted note, dismissal (tap outside, Back, Escape) and
+  keyboard navigation (arrow keys, Enter/Space). The other menus (sorting, note
+  options, colour picker, vault/template choice, text selection toolbar) keep
+  their current behaviour; the smooth animation covers the note and folder
+  action menus opened with a long press or right-click.
+- **Android signing key rotation (prepared in 0.2.70, first published on GitHub
+  here).** Android packages are signed with the new key and certificate
+  `CN=Silique`, SHA-256 `d6d285cb…18ea9b`. Release 0.2.70 (build 79) was
+  available only on Google Play testing tracks; 0.2.71 is the first GitHub
+  release with the new signature. **An Android install of 0.2.69 or older cannot be updated in place** because the signing certificate changed: export or synchronise the
+  vault, uninstall the old app, install 0.2.71 and import/sign in. Details:
+  `docs/0.2.70.md` and `docs/signing-identity-rotation-2026-12-11.md`.
+- No protocol, encryption, sync, revision-format, server or desktop
+  update-channel change. `versionCode` is 80.
 
 ## Polski
 
-Bezpieczeństwo i przygotowanie wydania w Google Play.
+Płynne otwieranie menu akcji notatki (zgłoszenie właściciela 2026-12-17).
 
-- **Wszystkie notatki są szyfrowane na urządzeniu.** Każdy dokument notatki
-  (tytuł, treść, tagi, folder, znaczniki) jest pieczętowany kluczem notatnika
-  szyfrowaniem AEAD, także w notatnikach odblokowywanych automatycznie przy
-  starcie. Klucz notatnika jest chroniony kluczem urządzenia (systemowy magazyn
-  kluczy albo prywatny plik aplikacji w trybie lokalnym) lub wyprowadzony
-  z hasła notatnika (Argon2id). Notatki ukryte zachowują osobną warstwę hasłową;
-  obrazy są pieczętowane kluczem notatnika. Synchronizacja pozostaje E2EE.
-- **Usunięta jawna kopia Markdown.** Starsze wersje trzymały nieszyfrowaną kopię
-  `.md` notatek niechronionych notatników w katalogu aplikacji. Aplikacja nie
-  zapisuje już takich kopii i usuwa stare pliki przy starcie, zachowując pliki
-  niepowiązane. Jawny eksport/udostępnienie nadal tworzy Markdown na żądanie
-  użytkownika.
-- **Migracja bez utraty danych.** Jawne dokumenty zapisane przez starsze klienty
-  są rozpoznawane, pieczętowane i zapisywane przy pierwszym odblokowaniu; wyścig
-  z blokadą notatnika podczas asynchronicznego pieczętowania zgłasza teraz
-  czytelny błąd „vault zablokowany". `versionCode` to 78, więc build z Play jest
-  nowszy niż publiczny APK 0.2.68+77.
-- Bez zmian protokołu, serwera, formatu rewizji i synchronizacji.
-
-Dowody: `flutter analyze` czysty; pełna suita 1397+ / 46 skip / 0 fail; nowy
-`test/local_encryption_test.dart` (pieczętowanie, migracja jawnego dokumentu,
-usuwanie starych kopii); AAB z workflow `android-play.yml` z certyfikatem
-`2021902e…3467996e` i pakietem `pl.silique.app`.
-</description><sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/Haniewicz/silique-releases/releases/download/v0.2.69/Silique-0.2.69-macOS.dmg" sparkle:version="78" sparkle:shortVersionString="0.2.69" sparkle:edSignature="ERROc6+k++6tA2h/r82AcuxizqfiJ4HEZ/ICsEb3rRvtFgg+VVNJvM25LOu3Cb4vqe3c7nzK1g6NaRNHmBaMDQ==" length="28646878" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
-edSignature: qr+td9sw/KpWb29fUdFooQ0TZMw3YC3X34jNcX1XbQojd1EgVhNkZPgAMbwy51+i/9cjo7WAt0uU9cyg6JUNBg==
-length: 4461
+- **Menu akcji notatki nie rozwija się już wiersz po wierszu.** Menu otwierane
+  długim przytrzymaniem na liście (prawym przyciskiem myszy na desktopie) dla
+  notatki lub folderu pojawia się od razu całą kartą w docelowym rozmiarze i
+  pozycji: jeden płynny fade z delikatnym powiększeniem (ok. 0,94 → 1,0;
+  200 ms, ease-out), zamykanie krótszym fade-outem. Karta nie wychodzi poza
+  ekran i nie zmienia pozycji ani rozmiaru w trakcie otwierania, a wszystkie
+  wiersze są obecne od pierwszej klatki.
+- **Bez zmian:** wygląd menu (kolory, kształt, ikony, wysokość wierszy), lista
+  akcji, podświetlenie notatki, zamykanie (tap poza, Back, Escape) i nawigacja
+  klawiaturą (strzałki, Enter/Spacja). Pozostałe menu (sortowanie, opcje
+  notatki, kolor, wybór vaulta/szablonu, pasek zaznaczenia tekstu) działają jak
+  dotąd; płynna animacja obejmuje menu akcji notatki i folderu otwierane długim
+  przytrzymaniem lub prawym przyciskiem myszy.
+- **Rotacja klucza podpisu Androida (przygotowana w 0.2.70, pierwszy raz
+  opublikowana na GitHubie tutaj).** Paczki Androida są podpisane nowym kluczem
+  i certyfikatem `CN=Silique`, SHA-256 `d6d285cb…18ea9b`. Wydanie 0.2.70
+  (build 79) było dostępne tylko na torach testowych Google Play; 0.2.71 to
+  pierwsze wydanie na GitHubie z nowym podpisem. **Instalacji Androida 0.2.69 i starszych nie da się
+  zaktualizować w miejscu** — zmienił się certyfikat podpisu: wyeksportuj
+  lub zsynchronizuj vault, odinstaluj starą aplikację, zainstaluj 0.2.71
+  i zaimportuj/zaloguj się. Szczegóły: `docs/0.2.70.md` oraz
+  `docs/signing-identity-rotation-2026-12-11.md`.
+- Bez zmian protokołu, szyfrowania, synchronizacji, formatu rewizji, serwera
+  i kanałów aktualizacji desktopu. `versionCode` to 80.
+</description><sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/Haniewicz/silique-releases/releases/download/v0.2.71/Silique-0.2.71-macOS.dmg" sparkle:version="80" sparkle:shortVersionString="0.2.71" sparkle:edSignature="67xNye4T94hirkPVEGWvtYrfQRFSsAAILl+cysLe6Ktu0HTIwKFygOAOAdRrKMtQoQpI0duBj4YPz7sG4XfPCw==" length="28657154" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
+edSignature: QrtJW1bkSGjR47ctZeOMkbYhnu45YDFp+CBBwMdeg+7nGQPUoexwwAm4qRw/6sj6wPXdODF9vc2p/MjBQZJfAQ==
+length: 4671
 -->
