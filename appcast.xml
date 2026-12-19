@@ -1,73 +1,40 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
---><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Silique</title><link>https://github.com/Haniewicz/silique-releases/releases</link><item><title>Silique 0.2.73</title><pubDate>Thu, 17 Dec 2026 21:11:04 +0000</pubDate><description># Silique 0.2.73 (build 82)
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Silique</title><link>https://github.com/Haniewicz/silique-releases/releases</link><item><title>Silique 0.2.74</title><pubDate>Sat, 19 Dec 2026 13:53:41 +0000</pubDate><description># Silique 0.2.74 (build 83)
 
 English first, then Polish.
 
 ## English
 
-Editor, images and typing fixes (owner report 2026-12-17).
+Task checkbox focus fix (owner report 2026-12-19).
 
-- **Toggling a task checkbox no longer moves the focus or scrolls a long note to the
-  bottom.** Clicking a checkbox keeps the caret and selection where they were and leaves
-  the note's scroll position alone, including when the editor already had focus.
-- **Quote bars render the same on every platform.** A blockquote's leading `▏` was a
-  character missing from the bundled Inter and Roboto Mono fonts, so Linux picked an
-  unpredictable fallback font. The quote rule is now drawn by the editor itself instead
-  of relying on a font glyph.
-- **Images.** Clicking an image in a note opens a full-screen preview; clicking outside
-  the image (or pressing Escape/Back) closes it. On desktop (Linux, macOS and Windows),
-  right-clicking an image in the note or in the preview offers **Copy**, which places the
-  image on the system clipboard as PNG. Images can now also be pasted from the desktop
-  clipboard on Linux, macOS and Windows (Android already supported clipboard images).
-  Image bytes are only read on an explicit paste or copy, never on focus. On Windows,
-  Copy writes only the PNG clipboard format, so applications that read only CF_DIB may
-  not see the copied image; reading accepts PNG plus DIB/DIBV5 bitmaps. Details are in
-  `docs/desktop-clipboard.md`.
-- **The caret stays put while typing.** The caret was aligned to the current line after
-  the frame had already been painted, so moving between body text, headings and code
-  could make it jump vertically for one frame. Alignment now happens before the frame is
-  painted.
-- **Typing is lighter.** The whole workspace was rebuilt on every keystroke, including
-  the sidebar and note list. The workspace now only updates the small labels that depend
-  on the text (word count and hashtags); the editor handles the document and its own
-  layout. The caret reveal and code-background work is also skipped when there is nothing
-  to do.
-- Unchanged: actions and menus, selection handling, protocol, encryption, sync, revision
-  format, server, signing and desktop update channels. `versionCode` is 82.
+- **Ticking a task checkbox no longer moves focus or scrolls the note to its end.**
+  A checkbox press is now claimed by the checkbox itself before the surrounding text
+  field can treat it as text selection. This covers slower mouse clicks on desktop
+  (Linux, macOS and Windows), a longer press on Android, and the existing fast taps.
+  The note's scroll position, caret, selection and keyboard focus stay where they were,
+  and the checkbox toggles exactly once. A longer press on an Android checkbox now
+  toggles the task instead of selecting a word. Dragging from a checkbox on a touch
+  screen still scrolls the note.
+- Unchanged: actions and menus, selection handling, protocol, encryption, sync,
+  revision format, server, signing and desktop update channels. `versionCode` is 83.
 
 ## Polski
 
-Poprawki edytora, obrazów i pisania (zgłoszenie właściciela 2026-12-17).
+Poprawka fokusu przy zaznaczaniu checkboxa zadania (zgłoszenie właściciela 2026-12-19).
 
-- **Zaznaczanie checkboxa zadania nie przenosi już fokusu ani nie przewija długiej
-  notatki na dół.** Kliknięcie checkboxa zostawia karetkę i zaznaczenie tam, gdzie były,
-  i nie zmienia pozycji przewinięcia notatki — także gdy edytor miał już fokus.
-- **Paski cytatów wyglądają tak samo na każdej platformie.** Początkowe `▏` w cytacie to
-  znak, którego nie mają dołączone fonty Inter i Roboto Mono, więc Linux wybierał
-  nieprzewidywalny font zapasowy. Pasek cytatu jest teraz rysowany przez edytor, bez
-  zależności od glifu fontu.
-- **Obrazy.** Kliknięcie obrazu w notatce otwiera pełnoekranowy podgląd; kliknięcie poza
-  obrazem (lub Escape/Back) zamyka podgląd. Na desktopie (Linux, macOS, Windows) prawy
-  klik na obrazie w notatce lub w podglądzie daje **Kopiuj**, które wkłada obraz do
-  systemowego schowka jako PNG. Obrazy można teraz też wklejać z desktopowego schowka na
-  Linuxie, macOS i Windows (Android obsługiwał obrazki ze schowka już wcześniej). Bajty
-  obrazu są czytane tylko przy jawnym wklejeniu lub skopiowaniu, nigdy przy fokusie. Na
-  Windowsie Kopiuj zapisuje tylko format PNG, więc aplikacje czytające wyłącznie CF_DIB
-  mogą nie zobaczyć skopiowanego obrazu; odczyt obsługuje PNG oraz bitmapy DIB/DIBV5.
-  Szczegóły w `docs/desktop-clipboard.md`.
-- **Karetka nie skacze podczas pisania.** Karetka była wyrównywana do bieżącego wiersza
-  po namalowaniu klatki, więc przejście między tekstem, nagłówkami i kodem mogło na jedną
-  klatkę przesunąć ją w pionie. Wyrównanie odbywa się teraz przed pomalowaniem klatki.
-- **Pisanie jest lżejsze.** Cały interfejs roboczy przebudowywał się przy każdym znaku,
-  łącznie z paskiem bocznym i listą notatek. Teraz odświeżają się tylko małe etykiety
-  zależne od tekstu (licznik słów i hashtagi), a dokumentem i jego układem zajmuje się
-  edytor. Praca związana z pokazywaniem karetki i tłem bloków kodu jest pomijana, gdy
-  nie ma nic do zrobienia.
+- **Zaznaczenie checkboxa zadania nie przenosi już fokusu ani nie przewija notatki na
+  jej koniec.** Naciśnięcie checkboxa jest teraz przechwytywane przez sam checkbox,
+  zanim otaczające pole tekstowe zdąży potraktować je jako zaznaczanie tekstu. Obejmuje
+  to wolniejsze kliknięcia myszą na desktopie (Linux, macOS i Windows), dłuższe
+  przytrzymanie na Androidzie oraz dotychczasowe szybkie tapnięcia. Pozycja przewinięcia
+  notatki, karetka, zaznaczenie i fokus klawiatury zostają tam, gdzie były, a checkbox
+  przełącza się dokładnie raz. Dłuższe przytrzymanie checkboxa na Androidzie przełącza
+  teraz zadanie zamiast zaznaczać słowo. Przeciągnięcie palcem od checkboxa na ekranie
+  dotykowym nadal przewija notatkę.
 - Bez zmian: akcje i menu, obsługa zaznaczenia, protokół, szyfrowanie, synchronizacja,
-  format rewizji, serwer, podpisywanie i kanały aktualizacji desktopu. `versionCode` to 82.
-
-</description><sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/Haniewicz/silique-releases/releases/download/v0.2.73/Silique-0.2.73-macOS.dmg" sparkle:version="82" sparkle:shortVersionString="0.2.73" sparkle:edSignature="OUn9nWoUZ+mq6nckQV/FPpvEBsq2Jl5IWOHU9EoEbFO5yAiMTRGBI8MWuoENVkHq7x78o8sEj6Uyuz3i9zhTDg==" length="28221160" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
-edSignature: iL6dRaAsrvhHdIfnKnAOKR9/V0y90W+uiBrPAdj56gsSVVeSaDDqCnsVB+XOWrx7koXSpjCM85jNkCPjxmVsDQ==
-length: 5506
+  format rewizji, serwer, podpisywanie i kanały aktualizacji desktopu. `versionCode` to 83.
+</description><sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/Haniewicz/silique-releases/releases/download/v0.2.74/Silique-0.2.74-macOS.dmg" sparkle:version="83" sparkle:shortVersionString="0.2.74" sparkle:edSignature="sGFFHM7hodAf3soha1yulSviQVLmtRLtCwjVhqiDfYrPr5L9fZ1JtSrzqjVB7uqa0g0/Krx1ypZDIONbCLWMBA==" length="28745121" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
+edSignature: fpTj9uU/kOvpWYgl7eLrRZVO7BdkAhq59Qr/VZYvPGcdJbHjKBI+VezAlM/plWoFcotU/Tb1JoUG8Ld4dTJgBg==
+length: 2971
 -->
