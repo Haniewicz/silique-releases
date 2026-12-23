@@ -1,40 +1,42 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
---><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Silique</title><link>https://github.com/Haniewicz/silique-releases/releases</link><item><title>Silique 0.2.74</title><pubDate>Sat, 19 Dec 2026 13:53:41 +0000</pubDate><description># Silique 0.2.74 (build 83)
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Silique</title><link>https://github.com/Haniewicz/silique-releases/releases</link><item><title>Silique 0.2.75</title><pubDate>Wed, 23 Dec 2026 13:06:02 +0000</pubDate><description># Silique 0.2.75 (build 84)
 
 English first, then Polish.
 
 ## English
 
-Task checkbox focus fix (owner report 2026-12-19).
+Font size rendering fix (owner report 2026-12-23).
 
-- **Ticking a task checkbox no longer moves focus or scrolls the note to its end.**
-  A checkbox press is now claimed by the checkbox itself before the surrounding text
-  field can treat it as text selection. This covers slower mouse clicks on desktop
-  (Linux, macOS and Windows), a longer press on Android, and the existing fast taps.
-  The note's scroll position, caret, selection and keyboard focus stay where they were,
-  and the checkbox toggles exactly once. A longer press on an Android checkbox now
-  toggles the task instead of selecting a word. Dragging from a checkbox on a touch
-  screen still scrolls the note.
-- Unchanged: actions and menus, selection handling, protocol, encryption, sync,
-  revision format, server, signing and desktop update channels. `versionCode` is 83.
+- **Default note text now renders at 16 px.** The editor previously drew ordinary
+  text at 14 px while the toolbar's font-size field showed 16, so the text only
+  reached 16 after selecting it and stepping the size down and back up. The live
+  view and the Markdown source view now use the same 16 px default as the field.
+- **The size field follows the text at the caret or selection.** A caret or a
+  partial selection inside an inline font-size run shows that run's size, while
+  plain text shows 16. The field no longer keeps the previous run's value or
+  resets a 24 px run to 16. Stepping from plain text goes 15 then back to 16 px;
+  the 8–72 px range is unchanged.
+- Unchanged: inline span format and storage, selection handling, protocol,
+  encryption, sync, server, signing and desktop update channels. `versionCode` is 84.
 
 ## Polski
 
-Poprawka fokusu przy zaznaczaniu checkboxa zadania (zgłoszenie właściciela 2026-12-19).
+Poprawka renderowania wielkości czcionki (zgłoszenie właściciela 2026-12-23).
 
-- **Zaznaczenie checkboxa zadania nie przenosi już fokusu ani nie przewija notatki na
-  jej koniec.** Naciśnięcie checkboxa jest teraz przechwytywane przez sam checkbox,
-  zanim otaczające pole tekstowe zdąży potraktować je jako zaznaczanie tekstu. Obejmuje
-  to wolniejsze kliknięcia myszą na desktopie (Linux, macOS i Windows), dłuższe
-  przytrzymanie na Androidzie oraz dotychczasowe szybkie tapnięcia. Pozycja przewinięcia
-  notatki, karetka, zaznaczenie i fokus klawiatury zostają tam, gdzie były, a checkbox
-  przełącza się dokładnie raz. Dłuższe przytrzymanie checkboxa na Androidzie przełącza
-  teraz zadanie zamiast zaznaczać słowo. Przeciągnięcie palcem od checkboxa na ekranie
-  dotykowym nadal przewija notatkę.
-- Bez zmian: akcje i menu, obsługa zaznaczenia, protokół, szyfrowanie, synchronizacja,
-  format rewizji, serwer, podpisywanie i kanały aktualizacji desktopu. `versionCode` to 83.
-</description><sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/Haniewicz/silique-releases/releases/download/v0.2.74/Silique-0.2.74-macOS.dmg" sparkle:version="83" sparkle:shortVersionString="0.2.74" sparkle:edSignature="sGFFHM7hodAf3soha1yulSviQVLmtRLtCwjVhqiDfYrPr5L9fZ1JtSrzqjVB7uqa0g0/Krx1ypZDIONbCLWMBA==" length="28745121" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
-edSignature: fpTj9uU/kOvpWYgl7eLrRZVO7BdkAhq59Qr/VZYvPGcdJbHjKBI+VezAlM/plWoFcotU/Tb1JoUG8Ld4dTJgBg==
-length: 2971
+- **Domyślny tekst notatki renderuje się teraz na 16 px.** Edytor rysował zwykły
+  tekst na 14 px, choć pole rozmiaru na pasku pokazywało 16, więc tekst osiągał
+  16 dopiero po zaznaczeniu i zmianie rozmiaru o 1 w dół i z powrotem w górę.
+  Podgląd na żywo i widok źródła Markdown używają teraz tego samego domyślnego
+  rozmiaru 16 px co pole.
+- **Pole rozmiaru podąża za tekstem w karetce lub zaznaczeniu.** Karetka albo
+  częściowe zaznaczenie wewnątrz runu o jawnym rozmiarze pokazują rozmiar tego
+  runu, a zwykły tekst pokazuje 16. Pole nie zostaje już przy wartości poprzedniego
+  runu ani nie sprowadza runu 24 px do 16. Krok ze zwykłego tekstu daje 15, potem
+  z powrotem 16 px; zakres 8–72 px bez zmian.
+- Bez zmian: format i zapis spanów, obsługa zaznaczenia, protokół, szyfrowanie,
+  synchronizacja, serwer, podpisywanie i kanały aktualizacji desktopu. `versionCode` to 84.
+</description><sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/Haniewicz/silique-releases/releases/download/v0.2.75/Silique-0.2.75-macOS.dmg" sparkle:version="84" sparkle:shortVersionString="0.2.75" sparkle:edSignature="l0znxJ5R4WVGZ0/cGKswGjW/YwXn+vfKyZEImPODCv2U4vHUZQe/M+Mw/IZFjmIRIo4Tbdw7HsuVickNCDXpAA==" length="28233196" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
+edSignature: B9e9HJK+TqaV3nlu+3N/xMqGO1pvU92SHq62Ykm7WxSdgBEPil37zRxYQGzDFYZJ5VIJ8OeKTwzX/yqOhW0cAw==
+length: 2997
 -->
