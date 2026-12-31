@@ -1,42 +1,40 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
 IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
---><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Silique</title><link>https://github.com/Haniewicz/silique-releases/releases</link><item><title>Silique 0.2.75</title><pubDate>Wed, 23 Dec 2026 13:06:02 +0000</pubDate><description># Silique 0.2.75 (build 84)
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0"><channel><title>Silique</title><link>https://github.com/Haniewicz/silique-releases/releases</link><item><title>Silique 0.2.76</title><pubDate>Thu, 31 Dec 2026 00:28:52 +0000</pubDate><description># Silique 0.2.76 (build 85)
 
 English first, then Polish.
 
 ## English
 
-Font size rendering fix (owner report 2026-12-23).
+Mobile sidebar gesture fix (owner report 2026-12-30).
 
-- **Default note text now renders at 16 px.** The editor previously drew ordinary
-  text at 14 px while the toolbar's font-size field showed 16, so the text only
-  reached 16 after selecting it and stepping the size down and back up. The live
-  view and the Markdown source view now use the same 16 px default as the field.
-- **The size field follows the text at the caret or selection.** A caret or a
-  partial selection inside an inline font-size run shows that run's size, while
-  plain text shows 16. The field no longer keeps the previous run's value or
-  resets a 24 px run to 16. Stepping from plain text goes 15 then back to 16 px;
-  the 8–72 px range is unchanged.
-- Unchanged: inline span format and storage, selection handling, protocol,
-  encryption, sync, server, signing and desktop update channels. `versionCode` is 84.
+- **The left-edge swipe opens the sidebar more reliably on phones.** The left
+  edge band is now tracked directly from pointer events, so a slightly diagonal
+  start no longer loses to the vertical note-list scroll. A short rightward
+  movement is enough in the edge band, and a small leftward retrace before
+  releasing the finger no longer cancels an otherwise completed swipe.
+- The system gesture area at the very edge and active text selection in the
+  editor remain protected: swipes starting there are not taken over for the
+  sidebar.
+- Unchanged: a swipe from the note-list content still opens the sidebar, drawer
+  closing, protocol, encryption, sync, server, signing and desktop update
+  channels. `versionCode` is 85.
 
 ## Polski
 
-Poprawka renderowania wielkości czcionki (zgłoszenie właściciela 2026-12-23).
+Poprawka gestu sidebara na telefonie (zgłoszenie właściciela 2026-12-30).
 
-- **Domyślny tekst notatki renderuje się teraz na 16 px.** Edytor rysował zwykły
-  tekst na 14 px, choć pole rozmiaru na pasku pokazywało 16, więc tekst osiągał
-  16 dopiero po zaznaczeniu i zmianie rozmiaru o 1 w dół i z powrotem w górę.
-  Podgląd na żywo i widok źródła Markdown używają teraz tego samego domyślnego
-  rozmiaru 16 px co pole.
-- **Pole rozmiaru podąża za tekstem w karetce lub zaznaczeniu.** Karetka albo
-  częściowe zaznaczenie wewnątrz runu o jawnym rozmiarze pokazują rozmiar tego
-  runu, a zwykły tekst pokazuje 16. Pole nie zostaje już przy wartości poprzedniego
-  runu ani nie sprowadza runu 24 px do 16. Krok ze zwykłego tekstu daje 15, potem
-  z powrotem 16 px; zakres 8–72 px bez zmian.
-- Bez zmian: format i zapis spanów, obsługa zaznaczenia, protokół, szyfrowanie,
-  synchronizacja, serwer, podpisywanie i kanały aktualizacji desktopu. `versionCode` to 84.
-</description><sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/Haniewicz/silique-releases/releases/download/v0.2.75/Silique-0.2.75-macOS.dmg" sparkle:version="84" sparkle:shortVersionString="0.2.75" sparkle:edSignature="l0znxJ5R4WVGZ0/cGKswGjW/YwXn+vfKyZEImPODCv2U4vHUZQe/M+Mw/IZFjmIRIo4Tbdw7HsuVickNCDXpAA==" length="28233196" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
-edSignature: B9e9HJK+TqaV3nlu+3N/xMqGO1pvU92SHq62Ykm7WxSdgBEPil37zRxYQGzDFYZJ5VIJ8OeKTwzX/yqOhW0cAw==
-length: 2997
+- **Wysuwanie sidebara gestem od lewej krawędzi działa teraz pewniej na telefonach.**
+  Pasmo lewej krawędzi jest liczone bezpośrednio ze zdarzeń wskaźnika, więc lekko
+  skośny początek nie przegrywa już z pionowym przewijaniem listy notatek. W paśmie
+  krawędzi wystarczy krótki ruch w prawo, a lekkie cofnięcie palca przed puszczeniem
+  nie kasuje ukończonego gestu.
+- Systemowy obszar gestów przy samej krawędzi i aktywne zaznaczanie tekstu w edytorze
+  są nadal chronione: gesty rozpoczęte tam nie są przejmowane przez sidebar.
+- Bez zmian: wysuwanie z treści listy notatek nadal otwiera sidebar, zamykanie
+  drawera, protokół, szyfrowanie, synchronizacja, serwer, podpisywanie i kanały
+  aktualizacji desktopu. `versionCode` to 85.
+</description><sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion><enclosure url="https://github.com/Haniewicz/silique-releases/releases/download/v0.2.76/Silique-0.2.76-macOS.dmg" sparkle:version="85" sparkle:shortVersionString="0.2.76" sparkle:edSignature="UuffsCHi1L3jmpUXymfIvkQidgBgviljOXemmZmWajSdwhJL90MpaNRAjBso78KdPfcDkblZqRELPTD+tOZhAg==" length="28234130" type="application/octet-stream"></enclosure></item></channel></rss><!-- sparkle-signatures:
+edSignature: WmdqbvMcOkFOn2Kqwv5CetoXuBZig2xAAkQL575yZMGcgPwSMS+evVS5iWv9QBo8LymlFlefekLYf10pnYJWAg==
+length: 2726
 -->
